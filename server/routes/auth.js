@@ -67,7 +67,7 @@ router.post('/register', async (req, res) => {
                 const team = await Team.findOneAndUpdate(
                     { _id: t._id, coachId: null },
                     { coachId: userId },
-                    { new: true }
+                    { returnDocument: 'after' }
                 );
                 if (team) {
                     assignedTeamId = team._id;
