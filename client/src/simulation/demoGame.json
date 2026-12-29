@@ -1,0 +1,272 @@
+{
+  "_id": "demo57",
+  "homeTeam": {
+    "_id": "t1",
+    "name": "הפועל דשא"
+  },
+  "awayTeam": {
+    "_id": "t2",
+    "name": "מכבי שכונה"
+  },
+  "round": 1,
+  "date": "2027-03-10T18:00:00.000Z",
+  "refereeId": {
+    "_id": "r1",
+    "name": "רמי קפדן",
+    "strictness": 8
+  },
+  "status": "finished",
+  "score": {
+    "home": 1,
+    "away": 2
+  },
+  "lineups": {
+    "home": {
+      "starters": [
+        {
+          "_id": "p1",
+          "name": "נועם כהן",
+          "position": "GK",
+          "overall": 79
+        },
+        {
+          "_id": "p2",
+          "name": "איתי לוי",
+          "position": "DEF",
+          "overall": 74
+        },
+        {
+          "_id": "p3",
+          "name": "דניאל מזרחי",
+          "position": "DEF",
+          "overall": 68
+        },
+        {
+          "_id": "p4",
+          "name": "עומר פרץ",
+          "position": "MID",
+          "overall": 68
+        },
+        {
+          "_id": "p5",
+          "name": "אורי ביטון",
+          "position": "MID",
+          "overall": 63
+        },
+        {
+          "_id": "p6",
+          "name": "יונתן דהן",
+          "position": "FWD",
+          "overall": 63
+        }
+      ],
+      "bench": [
+        {
+          "_id": "p7",
+          "name": "רועי אברהם",
+          "position": "GK",
+          "overall": 68
+        },
+        {
+          "_id": "p8",
+          "name": "תומר פרידמן",
+          "position": "DEF",
+          "overall": 78
+        },
+        {
+          "_id": "p9",
+          "name": "גיא מלכה",
+          "position": "FWD",
+          "overall": 66
+        }
+      ]
+    },
+    "away": {
+      "starters": [
+        {
+          "_id": "p10",
+          "name": "אלון אזולאי",
+          "position": "GK",
+          "overall": 77
+        },
+        {
+          "_id": "p11",
+          "name": "עידו כץ",
+          "position": "DEF",
+          "overall": 82
+        },
+        {
+          "_id": "p12",
+          "name": "יובל יוסף",
+          "position": "DEF",
+          "overall": 81
+        },
+        {
+          "_id": "p13",
+          "name": "ליאור עמר",
+          "position": "MID",
+          "overall": 76
+        },
+        {
+          "_id": "p14",
+          "name": "נדב אוחיון",
+          "position": "MID",
+          "overall": 79
+        },
+        {
+          "_id": "p15",
+          "name": "שחר חדד",
+          "position": "FWD",
+          "overall": 64
+        }
+      ],
+      "bench": [
+        {
+          "_id": "p16",
+          "name": "מאור גבאי",
+          "position": "GK",
+          "overall": 70
+        },
+        {
+          "_id": "p17",
+          "name": "אדם שפירא",
+          "position": "DEF",
+          "overall": 70
+        },
+        {
+          "_id": "p18",
+          "name": "עמית חזן",
+          "position": "FWD",
+          "overall": 68
+        }
+      ]
+    }
+  },
+  "tactics": {
+    "home": "attacking",
+    "away": "balanced"
+  },
+  "events": [
+    {
+      "minute": 14,
+      "teamId": "t1",
+      "type": "goal",
+      "playerId": {
+        "_id": "p6",
+        "name": "יונתן דהן"
+      },
+      "relatedPlayerId": {
+        "_id": "p4",
+        "name": "עומר פרץ"
+      }
+    },
+    {
+      "minute": 18,
+      "teamId": "t2",
+      "type": "yellow_card",
+      "playerId": {
+        "_id": "p15",
+        "name": "שחר חדד"
+      },
+      "relatedPlayerId": null
+    },
+    {
+      "minute": 21,
+      "teamId": "t2",
+      "type": "goal",
+      "playerId": {
+        "_id": "p13",
+        "name": "ליאור עמר"
+      },
+      "relatedPlayerId": {
+        "_id": "p11",
+        "name": "עידו כץ"
+      }
+    },
+    {
+      "minute": 25,
+      "teamId": "t1",
+      "type": "substitution",
+      "playerId": {
+        "_id": "p6",
+        "name": "יונתן דהן"
+      },
+      "relatedPlayerId": {
+        "_id": "p9",
+        "name": "גיא מלכה"
+      }
+    },
+    {
+      "minute": 26,
+      "teamId": "t1",
+      "type": "substitution",
+      "playerId": {
+        "_id": "p2",
+        "name": "איתי לוי"
+      },
+      "relatedPlayerId": {
+        "_id": "p8",
+        "name": "תומר פרידמן"
+      }
+    },
+    {
+      "minute": 28,
+      "teamId": "t2",
+      "type": "goal",
+      "playerId": {
+        "_id": "p14",
+        "name": "נדב אוחיון"
+      },
+      "relatedPlayerId": {
+        "_id": "p11",
+        "name": "עידו כץ"
+      }
+    },
+    {
+      "minute": 31,
+      "teamId": "t2",
+      "type": "injury",
+      "playerId": {
+        "_id": "p15",
+        "name": "שחר חדד"
+      },
+      "relatedPlayerId": null
+    },
+    {
+      "minute": 31,
+      "teamId": "t2",
+      "type": "substitution",
+      "playerId": {
+        "_id": "p15",
+        "name": "שחר חדד"
+      },
+      "relatedPlayerId": {
+        "_id": "p18",
+        "name": "עמית חזן"
+      }
+    },
+    {
+      "minute": 35,
+      "teamId": "t2",
+      "type": "red_card",
+      "playerId": {
+        "_id": "p11",
+        "name": "עידו כץ"
+      },
+      "relatedPlayerId": null
+    },
+    {
+      "minute": 38,
+      "teamId": "t2",
+      "type": "substitution",
+      "playerId": {
+        "_id": "p12",
+        "name": "יובל יוסף"
+      },
+      "relatedPlayerId": {
+        "_id": "p17",
+        "name": "אדם שפירא"
+      }
+    }
+  ]
+}

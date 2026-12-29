@@ -1,0 +1,151 @@
+.sim,
+.sim-message {
+  --sim-ink: #14211a;
+  --sim-soft: #55645b;
+  --sim-line: #cfd8d1;
+  --sim-surface: #f6f8f5;
+  --sim-action: #246b36;
+  box-sizing: border-box;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+  color: var(--sim-ink);
+  background: var(--sim-surface);
+  font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: normal;
+  text-align: start;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sim,
+  .sim-message {
+    --sim-ink: #edf3ee;
+    --sim-soft: #a4b3a9;
+    --sim-line: #35443a;
+    --sim-surface: #151d18;
+    --sim-action: #2f8145;
+  }
+}
+
+/* במסך רחב ונמוך: מקטינים כדי שהמגרש והכפתורים ייכנסו יחד */
+@media (min-width: 740px) {
+  .sim {
+    max-width: clamp(700px, calc((100svh - 175px) * 1.47), 1000px);
+  }
+}
+
+.sim-score {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.sim .sim-team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(16px, 2.6vw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+.sim .sim-team-away {
+  flex-direction: row-reverse;
+  text-align: end;
+}
+.sim-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid;
+  border-radius: 50%;
+}
+.sim-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.sim-goals {
+  font-size: clamp(30px, 6vw, 48px);
+  font-weight: 800;
+  line-height: 1;
+}
+.sim-clock {
+  min-width: 4.2em;
+  color: var(--sim-soft);
+  text-align: center;
+}
+
+.sim-pitch canvas {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+}
+
+.sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.sim-controls input {
+  flex: 1 1 160px;
+  min-width: 0;
+  accent-color: var(--sim-action);
+}
+.sim-controls button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--sim-line);
+  border-radius: 6px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.sim-controls .sim-play {
+  min-width: 104px;
+  font-weight: 700;
+}
+.sim-controls .sim-play,
+.sim-controls button[aria-pressed='true'] {
+  border-color: var(--sim-action);
+  color: #fff;
+  background: var(--sim-action);
+}
+.sim-controls :focus-visible {
+  outline: 3px solid #f2a516;
+  outline-offset: 2px;
+}
+.sim-speeds {
+  display: flex;
+  gap: 4px;
+}
+
+.sim-events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sim-events li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--sim-line);
+}
+.sim-minute {
+  min-width: 2.2em;
+  color: var(--sim-soft);
+  font-variant-numeric: tabular-nums;
+}
+.sim-events .sim-empty {
+  color: var(--sim-soft);
+}
