@@ -64,6 +64,12 @@ const gameSchema = new mongoose.Schema(
             ref: 'Team',
             required: true,
         },
+        round: {
+            type: Number, // מספר המחזור בעונה
+            required: true,
+            min: 1,
+            max: 6,
+        },
         date: {
             type: Date,
             required: true,

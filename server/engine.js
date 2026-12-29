@@ -8,6 +8,8 @@ const MAX_SUBS_PER_TEAM = 3;
 const CHANCE_PROB_PER_MINUTE = 0.30;     // Base chance of a scoring opportunity per minute
 const BASE_GOAL_PROB = 0.36;             // Base probability a chance becomes a goal
 
+const ASSIST_PROB = 0.70;                // Chance that a goal has an assist
+
 const HOME_ADVANTAGE_MULTIPLIER = 1.06;  // +6% boost to home team ratings
 
 const BASE_CARD_PROB_PER_MINUTE = 0.055; // Scaled by referee strictness & player aggression
@@ -427,6 +429,17 @@ function pickScorer(teamState) {
     );
 }
 
+// Pick the teammate who assisted the goal, or null for a solo goal
+function pickAssister(teamState, scorer) {
+    if (Math.random() >= ASSIST_PROB) return null;
+
+    const candidates = teamState.onPitch.filter((p) => !p.isPlayingGK && p !== scorer);
+    return pickWeighted(
+        candidates,
+        (p) => p.abilities.passing * getFatigueFactor(p.currentStamina)
+    );
+}
+
 // ==========================================
 // 5. Core Match Simulation Engine
 // ==========================================
@@ -486,6 +499,7 @@ function simulateMatch(teamA, teamB, options = {}) {
             if (Math.random() < goalProb) {
                 attackingState.score++;
                 const scorer = pickScorer(attackingState);
+                const assister = pickAssister(attackingState, scorer);
 
                 events.push({
                     minute,
@@ -493,7 +507,9 @@ function simulateMatch(teamA, teamB, options = {}) {
                     teamId: attackingState.id,
                     team: attackingState.name,
                     playerId: scorer._id || null,
+                    relatedPlayerId: assister ? assister._id || null : null, // player who assisted
                     player: scorer.name,
+                    assist: assister ? assister.name : null,
                     score: scoreStr(),
                 });
             }
@@ -570,7 +586,8 @@ function printSampleMatch(teamA, teamB) {
         if (e.type === "substitution") {
             console.log(`  [${e.minute}'] SUB (${e.team}): ${e.playerOut} -> ${e.playerIn} (${e.reason})`);
         } else if (e.type === "goal") {
-            console.log(`  [${e.minute}'] GOAL (${e.team}): ${e.player} [Score: ${e.score}]`);
+            const assistText = e.assist ? ` (assist: ${e.assist})` : "";
+            console.log(`  [${e.minute}'] GOAL (${e.team}): ${e.player}${assistText} [Score: ${e.score}]`);
         } else {
             const extra = e.reason ? ` (${e.reason})` : "";
             console.log(`  [${e.minute}'] ${e.type} (${e.team}): ${e.player}${extra}`);
@@ -603,4 +620,4 @@ if (require.main === module) {
     printSampleMatch(strongTeam, weakTeam);
 }
 
-module.exports = { simulateMatch, calculateTeamRatings, TACTICS };
+module.exports = { simulateMatch, calculateTeamRatings, TACTICS, MATCH_DURATION };
