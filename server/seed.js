@@ -70,7 +70,7 @@ function generatePlayers() {
 async function seed() {
     try {
         await mongoose.connect(process.env.MONGO_URI);
-        console.log('✅ Connected to MongoDB Atlas');
+        console.log(`✅ Connected to MongoDB (${mongoose.connection.host})`);
 
         // ניקוי נתונים קיימים כדי למנוע כפילויות בהרצות חוזרות
         await Promise.all([

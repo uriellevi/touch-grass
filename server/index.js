@@ -57,7 +57,7 @@ if (!process.env.JWT_SECRET) {
 mongoose
     .connect(process.env.MONGO_URI)
     .then(() => {
-        console.log('Connected to MongoDB Atlas');
+        console.log(`Connected to MongoDB (${mongoose.connection.host})`);
         app.listen(PORT, () => {
             console.log(`Server is running on port ${PORT}`);
         });

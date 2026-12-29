@@ -82,7 +82,22 @@ function buildPlayerStats(gameId, lineups, events) {
         .map(({ entry, exit, ...r }) => ({ ...r, minutes: Math.max(0, (exit ?? MATCH_DURATION) - entry) }));
 }
 
-// מריץ משחק אחד ושומר הכול בטרנזקציה אחת. מחזיר את המשחק המעודכן, או null אם כבר רץ.
+// מריץ את work בטרנזקציה אם המסד תומך בזה (Atlas). MongoDB מקומי רגיל לא תומך,
+// ואז הפעולות רצות אחת אחרי השנייה, בלי session.
+async function inTransaction(work) {
+    const hello = await mongoose.connection.db.admin().command({ hello: 1 });
+    const supported = Boolean(hello.setName) || hello.msg === 'isdbgrid';
+    if (!supported) return work(undefined);
+
+    const session = await mongoose.startSession();
+    try {
+        await session.withTransaction(() => work(session));
+    } finally {
+        await session.endSession();
+    }
+}
+
+// מריץ משחק אחד ושומר הכול יחד. מחזיר את המשחק המעודכן, או null אם כבר רץ.
 async function runGame(gameId) {
     const game = await Game.findById(gameId);
     if (!game || game.status !== 'scheduled') return null;
@@ -127,9 +142,9 @@ async function runGame(gameId) {
     const injuredBefore = [...homePlayers, ...awayPlayers].filter((p) => p.injuredGames > 0).map((p) => p._id);
     const newlyInjured = events.filter((e) => e.type === 'injury').map((e) => e.playerId);
 
-    const session = await mongoose.startSession();
     try {
-        await session.withTransaction(async () => {
+        await inTransaction(async (session) => {
+            // העדכון מותנה ב-status, ולכן משחק לא יכול לרוץ פעמיים
             const updated = await Game.updateOne(
                 { _id: game._id, status: 'scheduled' },
                 {
@@ -172,8 +187,6 @@ async function runGame(gameId) {
     } catch (err) {
         if (err.message === 'Game already ran') return null;
         throw err;
-    } finally {
-        await session.endSession();
     }
 
     return Game.findById(game._id);
@@ -186,7 +199,13 @@ async function runDueGames({ log = console.log } = {}) {
     const games = await Game.find(filter).sort({ date: 1 }).select('_id');
     let ran = 0;
     for (const { _id } of games) {
-        const game = await runGame(_id);
+        let game = null;
+        try {
+            game = await runGame(_id);
+        } catch (err) {
+            // תקלה במשחק אחד לא עוצרת את האחרים. הוא ינסה שוב בבדיקה הבאה
+            console.error(`Error running game ${_id}:`, err.message);
+        }
         if (game) {
             ran++;
             log(`Game ${game._id} (round ${game.round}) finished ${game.score.home}-${game.score.away}`);

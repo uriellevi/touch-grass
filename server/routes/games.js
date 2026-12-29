@@ -175,7 +175,7 @@ router.put('/:id/lineup', requireAuth, requireRole('coach'), async (req, res) =>
                     [`tactics.${side}`]: tactic,
                 },
             },
-            { new: true }
+            { returnDocument: 'after' }
         );
         if (!updated) {
             return res.status(409).json({ message: 'The game has already been played' });
