@@ -50,7 +50,7 @@ const eventSchema = new mongoose.Schema(
     { _id: false }
 );
 
-const TACTICS = ['attack', 'possession', 'counter'];
+const TACTICS = ['attacking', 'balanced', 'defensive'];
 
 const gameSchema = new mongoose.Schema(
     {

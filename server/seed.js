@@ -17,10 +17,10 @@ const LAST_NAMES = [
 
 // 4 הקבוצות ההתחלתיות לפי האפיון
 const TEAMS_DATA = [
-    { name: 'הפועל דשא', budget: 1020, playerIds: [] },
-    { name: 'מכבי שכונה', budget: 930, playerIds: [] },
-    { name: 'בית"ר אספלט', budget: 870, playerIds: [] },
-    { name: 'בני יציע', budget: 780, playerIds: [] },
+    { name: 'הפועל דשא', budget: 612, playerIds: [] },
+    { name: 'מכבי שכונה', budget: 558, playerIds: [] },
+    { name: 'בית"ר אספלט', budget: 522, playerIds: [] },
+    { name: 'בני יציע', budget: 468, playerIds: [] },
 ];
 
 // 6 שופטים עם רמות קפדנות מגוונות (1-10)
