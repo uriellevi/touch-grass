@@ -326,7 +326,49 @@ GET  /api/stats/games/:gameId
 
 GET  /api/notes?playerId=<id>  🔒 מאמן, רק ההערות שלו
 POST /api/notes                🔒 מאמן. { playerId, text }
+
+GET    /api/squad                     🔒 מאמן. הסגל שלו
+POST   /api/squad/players             🔒 מאמן. קנייה. { playerId }
+DELETE /api/squad/players/:playerId   🔒 מאמן. שחרור
 ```
+
+<div dir="rtl">
+
+### קנייה ושחרור
+
+שלושת נתיבי הסגל מחזירים את אותו מבנה, ולכן אחרי קנייה או שחרור אין צורך לשלוף שוב את הסגל. `players` הם שחקנים מלאים.
+
+</div>
+
+```json
+{
+  "team": { "_id": "t1", "name": "הפועל דשא" },
+  "players": [],
+  "squadSize": 9,
+  "budget": 765,
+  "remainingBudget": 765,
+  "seasonStarted": false
+}
+```
+
+<div dir="rtl">
+
+כשהפעולה נדחית חוזר `{ code, message }`. כדאי לבחור את ההודעה בעברית לפי `code`:
+
+| code | סטטוס | מתי |
+| --- | --- | --- |
+| `SEASON_STARTED` | 409 | העונה התחילה והסגלים נעולים |
+| `PLAYER_TAKEN` | 409 | השחקן כבר נקנה |
+| `SQUAD_FULL` | 409 | יש כבר 9 שחקנים |
+| `GK_LIMIT` | 409 | יש כבר 2 שוערים |
+| `GK_SLOTS_NEEDED` | 409 | המקומות שנשארו שמורים לשוערים |
+| `NOT_ENOUGH_BUDGET` | 409 | אין מספיק תקציב לשחקן |
+| `CANNOT_COMPLETE_SQUAD` | 409 | לא יישאר מספיק תקציב להשלמת הסגל |
+| `PLAYER_NOT_IN_SQUAD` | 404 | ניסיון לשחרר שחקן שלא בסגל |
+| `PLAYER_NOT_FOUND` | 404 | אין שחקן כזה |
+| `INVALID_PLAYER_ID` | 400 | מזהה לא תקין |
+
+</div>
 
 <div dir="rtl">
 
@@ -354,8 +396,7 @@ npm run season:reset                         לבדיקות: מוחק משחקי
 
 | נושא | מה צריך לעשות |
 | --- | --- |
-| קנייה ושחרור | נתיבים למאמן, עם בדיקת תקציב, גודל סגל ושוערים. אחרי תחילת העונה חוסמים אותם בעזרת `isSeasonStarted` |
-| האם העונה התחילה | אין נתיב ייעודי. בינתיים: אם `GET /api/games` מחזיר רשימה ריקה, העונה לא התחילה |
+| האם העונה התחילה | למאמן: `seasonStarted` ב־`GET /api/squad`. אין נתיב לכולם. בינתיים: אם `GET /api/games` מחזיר רשימה ריקה, העונה לא התחילה |
 | טבלת הליגה | אין נתיב. אפשר לחשב בלקוח מהתוצאות של `GET /api/games` |
 | תחזית | חישוב ושמירה. כרגע השדות ריקים |
 | עריכת פרטים אישיים | נתיב לעדכון שם |

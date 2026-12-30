@@ -9,6 +9,7 @@ const authRouter = require('./routes/auth');
 const gamesRouter = require('./routes/games');
 const statsRouter = require('./routes/stats');
 const notesRouter = require('./routes/notes');
+const squadRouter = require('./routes/squad');
 const { runDueGames } = require('./services/gameRunner');
 
 const app = express();
@@ -23,6 +24,7 @@ app.use('/api/auth', authRouter);
 app.use('/api/games', gamesRouter);
 app.use('/api/stats', statsRouter);
 app.use('/api/notes', notesRouter);
+app.use('/api/squad', squadRouter);
 
 // נתיב בדיקה שהשרת חי
 app.get('/api/health', (req, res) => {
