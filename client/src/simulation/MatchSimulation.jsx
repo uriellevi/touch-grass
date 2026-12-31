@@ -1,5 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { crowdLevel } from './crowd.js'
+import { buildCues } from './narration.js'
 import { drawFrame, getLayout, TEAM_COLORS } from './render.js'
+import { createSound, findVoice, onVoicesChanged } from './sound.js'
 import { buildTimeline, findProblem, revealedAt, scoreOf, segmentAt } from './timeline.js'
 import './simulation.css'
 
@@ -29,11 +32,19 @@ export default function MatchSimulation({ game }) {
 
 function Player({ game }) {
   const timeline = useMemo(() => buildTimeline(game), [game])
+  const cues = useMemo(
+    () => buildCues(timeline, { home: game.homeTeam.name, away: game.awayTeam.name }, game._id),
+    [game, timeline],
+  )
+  const [sound] = useState(createSound)
+  const [soundOn, setSoundOn] = useState(true)
+  const hasVoice = useSyncExternalStore(onVoicesChanged, () => findVoice() !== null)
   const canvasRef = useRef(null)
   const sliderRef = useRef(null)
   const timeRef = useRef(0)
   const drawRef = useRef(() => {})
-  const [playing, setPlaying] = useState(true)
+  // לפני שלוחצים על משהו בעמוד הדפדפן חוסם קול, ולכן מחכים ללחיצה על "הפעל"
+  const [playing, setPlaying] = useState(() => navigator.userActivation?.hasBeenActive ?? false)
   const [speed, setSpeed] = useState(1)
   // מה שמוצג מחוץ ל-canvas. מתעדכן רק כשהדקה או מספר האירועים משתנים
   const [view, setView] = useState({ minute: 0, shown: 0, ended: false })
@@ -81,28 +92,53 @@ function Player({ game }) {
     return () => observer.disconnect()
   }, [game, timeline])
 
+  useEffect(() => () => sound.close(), [sound])
+
   useEffect(() => {
     if (!playing) return
+    if (soundOn) sound.unlock()
     let last = performance.now()
     let frame = requestAnimationFrame(function tick(now) {
       // הגבלה של הצעד, כדי שהמשחק לא יקפוץ אחרי חזרה מלשונית אחרת
       const step = Math.min(0.1, Math.max(0, (now - last) / 1000)) * speed
       last = now
-      timeRef.current = Math.min(timeline.duration, timeRef.current + step)
+      const before = timeRef.current
+      timeRef.current = Math.min(timeline.duration, before + step)
+      if (soundOn) {
+        for (const cue of cues) {
+          if (cue.t > before && cue.t <= timeRef.current) sound.play(cue, speed)
+        }
+        sound.crowd(crowdLevel(timeline, timeRef.current))
+      }
       drawRef.current()
       if (timeRef.current >= timeline.duration) setPlaying(false)
       else frame = requestAnimationFrame(tick)
     })
-    return () => cancelAnimationFrame(frame)
-  }, [playing, speed, timeline])
+    // בלשונית מוסתרת האנימציה נעצרת, אז גם הקהל צריך להשתתק
+    const hush = () => document.hidden && sound.crowd(0)
+    document.addEventListener('visibilitychange', hush)
+    return () => {
+      cancelAnimationFrame(frame)
+      document.removeEventListener('visibilitychange', hush)
+      sound.crowd(0)
+    }
+  }, [playing, speed, timeline, cues, sound, soundOn])
 
   function seek(t) {
+    sound.stop()
     timeRef.current = t
     drawRef.current()
   }
   function togglePlay() {
     if (view.ended) seek(0)
+    if (playing) sound.stop()
+    else if (soundOn) sound.unlock()
     setPlaying(!playing)
+  }
+  function toggleSound() {
+    if (soundOn) sound.stop()
+    else sound.unlock()
+    setSoundOn(!soundOn)
   }
 
   return (
@@ -136,6 +172,9 @@ function Player({ game }) {
           aria-valuetext={`דקה ${view.minute}`}
           onChange={(e) => seek(Number(e.target.value))}
         />
+        <button type="button" aria-pressed={soundOn} onClick={toggleSound}>
+          קול
+        </button>
         <div className="sim-speeds" role="group" aria-label="מהירות">
           {SPEEDS.map((s) => (
             <button key={s} type="button" aria-pressed={speed === s} onClick={() => setSpeed(s)}>
@@ -144,6 +183,12 @@ function Player({ game }) {
           ))}
         </div>
       </div>
+
+      {soundOn && !hasVoice && (
+        <p className="sim-note">
+          אין בדפדפן הזה קול באנגלית לקריין, ולכן יישמעו רק השריקות. אפשר לפתוח את העמוד ב־Chrome או ב־Edge.
+        </p>
+      )}
 
       <ol className="sim-events" aria-live="polite">
         {revealed.length === 0 && <li className="sim-empty">עוד לא היו אירועים</li>}

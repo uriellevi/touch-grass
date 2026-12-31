@@ -124,6 +124,7 @@
 
 - הרכיב מוכן: <code dir="ltr">client/src/simulation/MatchSimulation.jsx</code>. הוא מקבל <code dir="ltr">game</code>, כמו שחוזר מ־<code dir="ltr">GET /api/games/:id</code>. עוד צריך לשים אותו בעמוד המשחק.
 - הזמנים נקבעים ב־<code dir="ltr">client/src/simulation/timing.js</code>.
+- יש קריינות באנגלית, ושריקות בפתיחה, בכל כרטיס ובסיום, ורעש קהל שמתגבר כשהכדור מתקרב לשער (<code dir="ltr">client/src/simulation/crowd.js</code>). הטקסטים ב־<code dir="ltr">client/src/simulation/narration.js</code>, והתעתיק של השמות העבריים ב־<code dir="ltr">client/src/simulation/names.js</code>. שחקן ששמו לא שם נקרא לפי המספר שלו. הקריין הוא קול אנגלי של הדפדפן. אם אין כזה, נשמעות רק השריקות ומוצגת הודעה.
 - לצפייה בפיתוח: <code dir="ltr">/simulation.html</code> מציג משחק לדוגמה, ו־<code dir="ltr">/simulation.html?game=&lt;id&gt;</code> מציג משחק מהשרת.
 
 ### אזור שחקן
